@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>Můj Web</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+    <header>
+        <div class="menu">
+            <a href="#" class="odkaz-menu" data-sekce="domu">Domů</a>
+            <a href="#" class="odkaz-menu" data-sekce="o-mne">O mně</a>
+            <a href="#" class="odkaz-menu" data-sekce="produkty">Produkty</a>
+            <a href="#" class="odkaz-menu" data-sekce="prihlaseni">Přihlášení</a>
+        </div>
+    </header>
+ 
+    <div id="domu" class="stranka aktivni">
+        <h1>Mari<br>hermoš</h1>
+        <p class="text-popis">
+             suprový, můj nejoblíbenější, výhody: zdarma. mňam!
+        </p>
+        <a href="#" class="tlacitko-fialove odkaz-menu" data-sekce="produkty">ZKUSIT ZDARMA</a>
+    </div>
+ 
+    <div id="o-mne" class="stranka">
+        <h2>O mně</h2>
+        <div class="ramecek-omne">
+            <p>ahoj já jsem pepa.</p>
+        
+        </div>
+    </div>
+ 
+    <div id="produkty" class="stranka">
+        <h2>moje produkty</h2>
+        <p style="color: #666666; margin-bottom: 40px; text-align: center;">Vyber</p>
+        
+        <div class="sloupec">
+            <h3>Základní verze</h3>
+            <p class="cena">Zdarma</p>
+            <p>brambor</p>
+            <a href="#" class="tlacitko-base">Začít zdarma</a>
+        </div>
+ 
+        <div class="sloupec specialni">
+            <h3>Standard Profi</h3>
+            <p class="cena">490 Kč / měs</p>
+            <p>labubu</p>
+            <a href="#" class="tlacitko-fialove">Koupit nyní</a>
+        </div>
+ 
+        <div class="sloupec">
+            <h3>Enterprise</h3>
+            <p class="cena">Individuálně</p>
+            <p>hermoš</p>
+            <a href="#" class="tlacitko-base">Kontaktovat</a>
+        </div>
+        
+        <div style="clear: both;"></div>
+    </div>
+ 
+    <div id="prihlaseni" class="stranka">
+        <div class="formular-box">
+            <h2>Přihlášení do účtu</h2>
+            <form>
+                <label>E-mailová adresa</label>
+                <input type="email" placeholder="jmeno@domena.cz">
+                
+                <label>Heslo</label>
+                <input type="password" placeholder="••••••••">
+                
+                <input type="submit" value="Přihlásit se" class="tlacitko-fialove">
+            </form>
+            
+            <div class="odkazy-pod-form">
+                <a href="#" class="maly-odkaz odkaz-menu" data-sekce="registrace">Registrovat se</a>
+                <a href="#" class="maly-odkaz odkaz-menu" data-sekce="zapomenute-heslo">Zapomenuté heslo?</a>
+            </div>
+        </div>
+    </div>
+ 
+    <div id="registrace" class="stranka">
+        <div class="formular-box">
+            <h2>Nový účet</h2>
+            <form>
+                <label>Jméno a příjmení</label>
+                <input type="text" placeholder="Jan Novák">
+ 
+                <label>E-mailová adresa</label>
+                <input type="email" placeholder="jmeno@domena.cz">
+                
+                <label>Heslo</label>
+                <input type="password" placeholder="••••••••">
+                
+                <input type="submit" value="Zaregistrovat se" class="tlacitko-fialove">
+            </form>
+            <div class="odkazy-pod-form">
+                <a href="#" class="maly-odkaz odkaz-menu" data-sekce="prihlaseni">Zpět na přihlášení</a>
+            </div>
+        </div>
+    </div>
+ 
+    <div id="zapomenute-heslo" class="stranka">
+        <div class="formular-box">
+            <h2>Obnova hesla</h2>
+            <p style="font-size: 14px; margin-bottom: 15px; color: #555;">Zadejte svůj e-mail a my vám pošleme odkaz pro resetování hesla.</p>
+            <form>
+                <label>E-mailová adresa</label>
+                <input type="email" placeholder="jmeno@domena.cz">
+                
+                <input type="submit" value="Odeslat odkaz" class="tlacitko-fialove">
+            </form>
+            <div class="odkazy-pod-form">
+                <a href="#" class="maly-odkaz odkaz-menu" data-sekce="prihlaseni">Zpět na přihlášení</a>
+            </div>
+        </div>
+    </div>
+ 
+    <script>
+        document.querySelectorAll('.odkaz-menu').forEach(function(tlacitko) {
+            tlacitko.addEventListener('click', function(udalost) {
+                udalost.preventDefault();
+                
+                var cilovaSekce = tlacitko.getAttribute('data-sekce');
+                
+                document.querySelectorAll('.stranka').forEach(function(stranka) {
+                    stranka.classList.remove('aktivni');
+                });
+                
+                document.getElementById(cilovaSekce).classList.add('aktivni');
+            });
+        });
+    </script>
+ 
+</body>
+</html>
